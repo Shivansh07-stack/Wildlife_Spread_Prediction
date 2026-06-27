@@ -1,0 +1,64 @@
+=================================================================
+  WILDFIRE SPREAD PREDICTION — PROJECT REPORT
+=================================================================
+
+DATA SOURCE
+-----------------------------------------------------------------
+  NASA FIRMS (VIIRS_NOAA20_NRT, bbox=68,8,97,37, days=5)
+
+DATASET SUMMARY
+-----------------------------------------------------------------
+  Total records       : 3,669
+  Fire spread (1)     : 1,468  (40.0%)
+  No spread (0)       : 2,201  (60.0%)
+  Engineered features : 57
+  Avg FRP             : 4.1 MW
+  Avg temperature     : 30.9 °C
+  Avg wind speed      : 8.8 km/h
+  Avg humidity        : 57.9 %
+
+MODEL RESULTS (TEST SET — 20% hold-out)
+-----------------------------------------------------------------
+  Model              Accuracy  AUC-ROC       F1 Precision   Recall
+  --------------------------------------------------------
+  Random Forest        0.7970   0.8898   0.7444   0.7509   0.7381
+  XGBoost              0.8134   0.9030   0.7642   0.7735   0.7551
+  LightGBM             0.8283   0.9078   0.7797   0.8022   0.7585
+  Ensemble             0.8270   0.9054   0.7807   0.0000   0.0000
+
+CROSS-VALIDATION (5-fold, train set)
+-----------------------------------------------------------------
+  Model               CV AUC (mean±std)      CV F1     CV Acc
+  --------------------------------------------------------
+  Random Forest         0.8772 ± 0.0178     0.7542     0.8065
+  XGBoost               0.9010 ± 0.0035     0.7711     0.8167
+  LightGBM              0.8982 ± 0.0059     0.7661     0.8147
+
+TOP 15 FEATURES (LightGBM)
+-----------------------------------------------------------------
+  elevation                             7.39%
+  temp_x_drought                        5.79%
+  kbdi                                  5.72%
+  dist_to_water                         5.16%
+  dist_to_road                          4.71%
+  slope                                 4.69%
+  drought_fuel_risk                     4.46%
+  fuel_moisture                         4.43%
+  slope_x_wind                          4.22%
+  latitude                              4.12%
+  brightness_temp                       4.01%
+  drought_index                         3.99%
+  frp_per_pixel                         3.99%
+  aspect                                3.79%
+  frp                                   3.75%
+
+TECH STACK
+-----------------------------------------------------------------
+  Language  : Python 3.10+
+  Models    : RandomForest · XGBoost · LightGBM · Ensemble
+  Weather   : Open-Meteo API (free, no key)
+  Satellite : NASA FIRMS VIIRS/MODIS API
+  Vis       : Matplotlib · Seaborn
+  Dashboard : Streamlit
+
+=================================================================
